@@ -1,0 +1,273 @@
+<!-- miniprogram/pages/index/index.wxml 银果剧场（首页） -->
+<!-- 一个页面、四个状态：home / list / search / fav，用 data.view 切换 -->
+
+<!-- 顶部品牌栏：四个状态共用 -->
+<view class="brand-bar">
+  <view class="logo">银</view>
+  <view class="brand-text">
+    <view class="brand-name">银果剧场</view>
+    <view class="brand-slogan">看见普通人的高光时刻</view>
+  </view>
+  <view class="brand-count" wx:if="{{view == 'fav'}}">收藏 {{favorites.length}} 部</view>
+</view>
+
+<view class="page-body">
+
+  <!-- ========== 状态一：首页「今天，讲讲您的故事」 ========== -->
+  <view wx:if="{{view == 'home'}}" class="state-home">
+
+    <!-- 主视觉：大标题 + 大按钮 -->
+    <view class="hero">
+      <view class="hero-tag">银果微电影 · 今日推荐</view>
+      <view class="hero-title">今天，讲讲您的故事</view>
+      <view class="hero-desc">把您的经历，拍成一部属于您的微电影</view>
+      <button class="hero-btn" bindtap="onStoryTap">讲讲我的故事</button>
+      <view class="hero-tip">不用会拍、不用会写，说出来就好</view>
+    </view>
+
+    <!-- 四个大入口：两行两列，手指好点 -->
+    <view class="quick-grid">
+      <view class="quick-item" bindtap="goView" data-view="list" data-tab="all">
+        <view class="quick-icon">影</view>
+        <view class="quick-label">全部影片</view>
+        <view class="quick-sub">看看大家的故事</view>
+      </view>
+      <view class="quick-item" bindtap="goView" data-view="list" data-tab="rank">
+        <view class="quick-icon quick-icon-rank">榜</view>
+        <view class="quick-label">视频排行榜</view>
+        <view class="quick-sub">大家都在看</view>
+      </view>
+      <view class="quick-item" bindtap="goView" data-view="search">
+        <view class="quick-icon quick-icon-search">搜</view>
+        <view class="quick-label">搜电影</view>
+        <view class="quick-sub">按片名快速找</view>
+      </view>
+      <view class="quick-item" bindtap="goView" data-view="fav">
+        <view class="quick-icon quick-icon-fav">藏</view>
+        <view class="quick-label">我的收藏</view>
+        <view class="quick-sub">喜欢的分开看</view>
+      </view>
+    </view>
+
+    <!-- 今日推荐 -->
+    <view class="section-head">
+      <view class="section-bar"></view>
+      <view class="section-title">今日推荐</view>
+    </view>
+    <view class="featured-list">
+      <view class="featured-card" wx:for="{{featuredMovies}}" wx:key="id"
+            bindtap="onMovieTap" data-id="{{item.id}}">
+        <view class="featured-cover" style="background:{{item.cover}}">
+          <text class="featured-cover-text">{{item.title}}</text>
+        </view>
+        <view class="featured-info">
+          <view class="featured-title">{{item.title}}</view>
+          <view class="featured-desc">{{item.desc}}</view>
+          <view class="featured-meta">{{item.cat}} · {{item.duration}} · {{item.viewsText}}</view>
+          <view class="big-play">▶ 看影片</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 大家都在看：榜单前三 -->
+    <view class="section-head">
+      <view class="section-bar"></view>
+      <view class="section-title">大家都在看</view>
+      <view class="section-more" bindtap="goView" data-view="list" data-tab="rank">完整榜单 ›</view>
+    </view>
+    <view class="compact-list">
+      <view class="compact-item" wx:for="{{topMovies}}" wx:key="id"
+            bindtap="onMovieTap" data-id="{{item.id}}">
+        <view class="compact-rank">{{index + 1}}</view>
+        <view class="compact-cover" style="background:{{item.cover}}"></view>
+        <view class="compact-info">
+          <view class="compact-title">{{item.title}}</view>
+          <view class="compact-meta">{{item.cat}} · {{item.viewsText}}</view>
+        </view>
+        <view class="compact-arrow">›</view>
+      </view>
+    </view>
+
+    <!-- 我的故事 -->
+    <view class="section-head">
+      <view class="section-bar"></view>
+      <view class="section-title">我的故事</view>
+    </view>
+    <view class="story-list" wx:if="{{myStories.length > 0}}">
+      <view class="story-item" wx:for="{{myStories}}" wx:key="id">
+        <view class="story-dot"></view>
+        <view class="story-text">{{item.text}}</view>
+        <view class="story-date">{{item.date}}</view>
+      </view>
+    </view>
+    <view class="story-empty" wx:else bindtap="onStoryTap">还没有故事，点这里写下第一条 ›</view>
+  </view>
+
+  <!-- ========== 状态二：全部影片 / 视频排行榜 ========== -->
+  <view wx:elif="{{view == 'list'}}" class="state-list">
+
+    <!-- 二级切换：两个大标签 -->
+    <view class="seg">
+      <view class="seg-item {{listTab == 'all' ? 'active' : ''}}"
+            bindtap="switchListTab" data-tab="all">全部影片</view>
+      <view class="seg-item {{listTab == 'rank' ? 'active' : ''}}"
+            bindtap="switchListTab" data-tab="rank">视频排行榜</view>
+    </view>
+
+    <!-- 分类横向滚动，字大、块大 -->
+    <scroll-view scroll-x class="cat-scroll">
+      <view class="cat-chip {{cat == item ? 'active' : ''}}"
+            wx:for="{{catList}}" wx:key="*this"
+            bindtap="switchCat" data-cat="{{item}}">{{item}}</view>
+    </scroll-view>
+
+    <view class="list-tip">共 {{listMovies.length}} 部影片 · 点影片可查看详情</view>
+
+    <view class="movie-list">
+      <block wx:for="{{listMovies}}" wx:key="id">
+        <template is="movieCard" data="{{item}}" />
+      </block>
+    </view>
+    <view class="empty-box" wx:if="{{listMovies.length == 0}}">这个分类还没有影片，换个分类看看吧</view>
+  </view>
+
+  <!-- ========== 状态三：搜电影 ========== -->
+  <view wx:elif="{{view == 'search'}}" class="state-search">
+
+    <view class="search-box">
+      <view class="search-icon">搜</view>
+      <input class="search-input"
+             value="{{keyword}}"
+             bindinput="onKeywordInput"
+             bindconfirm="onSearch"
+             confirm-type="search"
+             placeholder="输入影片名，比如：银杏树下"
+             placeholder-class="search-placeholder" />
+      <view class="search-clear" wx:if="{{keyword.length > 0}}" bindtap="onClearKeyword">×</view>
+    </view>
+    <button class="search-btn" bindtap="onSearch">搜索影片</button>
+
+    <view class="block-title">热门搜索</view>
+    <view class="hot-words">
+      <view class="hot-word" wx:for="{{hotWords}}" wx:key="*this"
+            bindtap="onHotWordTap" data-word="{{item}}">{{item}}</view>
+    </view>
+
+    <!-- 搜索前：提示；搜索后：结果列表 -->
+    <view wx:if="{{searched}}">
+      <view class="result-tip">找到 {{searchResults.length}} 部与“{{searchKeyword}}”有关的影片</view>
+      <view class="movie-list">
+        <block wx:for="{{searchResults}}" wx:key="id">
+          <template is="movieCard" data="{{item}}" />
+        </block>
+      </view>
+      <view class="empty-box" wx:if="{{searchResults.length == 0}}">没有找到相关影片，试试别的名字</view>
+    </view>
+    <view class="search-hint" wx:else>输入片名或分类，点“搜索影片”就能找到啦</view>
+  </view>
+
+  <!-- ========== 状态四：我的收藏 ========== -->
+  <view wx:else class="state-fav">
+
+    <view class="fav-summary">我已收藏 {{favMovies.length}} 部影片</view>
+
+    <view class="movie-list" wx:if="{{favMovies.length > 0}}">
+      <block wx:for="{{favMovies}}" wx:key="id">
+        <template is="movieCard" data="{{item}}" />
+      </block>
+    </view>
+
+    <view class="empty-box" wx:else>
+      <view class="empty-big">☆</view>
+      <view class="empty-text">还没有收藏影片</view>
+      <view class="empty-sub">去影片列表里点“收藏”吧</view>
+      <button class="empty-btn" bindtap="goView" data-view="list" data-tab="all">去挑几部电影</button>
+    </view>
+  </view>
+</view>
+
+<!-- 底部导航：四个大按钮，固定在屏幕底部 -->
+<view class="bottom-nav">
+  <view class="nav-item {{view == 'home' ? 'active' : ''}}" bindtap="goView" data-view="home">
+    <view class="nav-icon">首</view>
+    <view class="nav-label">首页</view>
+  </view>
+  <view class="nav-item {{view == 'list' ? 'active' : ''}}" bindtap="goView" data-view="list" data-tab="all">
+    <view class="nav-icon">影</view>
+    <view class="nav-label">影片榜</view>
+  </view>
+  <view class="nav-item {{view == 'search' ? 'active' : ''}}" bindtap="goView" data-view="search">
+    <view class="nav-icon">搜</view>
+    <view class="nav-label">搜电影</view>
+  </view>
+  <view class="nav-item {{view == 'fav' ? 'active' : ''}}" bindtap="goView" data-view="fav">
+    <view class="nav-icon">藏</view>
+    <view class="nav-label">我的收藏</view>
+  </view>
+</view>
+
+<!-- 影片详情弹层 -->
+<view class="modal-mask" wx:if="{{detail}}" bindtap="onCloseDetail">
+  <view class="modal-card" catchtap="noop">
+    <view class="detail-cover" style="background:{{detail.cover}}">
+      <view class="detail-cover-title">{{detail.title}}</view>
+    </view>
+    <view class="detail-title">{{detail.title}}</view>
+    <view class="detail-meta">{{detail.cat}} · {{detail.duration}} · {{detail.viewsText}}</view>
+    <view class="detail-desc">{{detail.desc}}</view>
+    <view class="detail-likes">{{detail.likes}}</view>
+    <view class="modal-actions">
+      <view class="modal-btn-secondary" catchtap="onToggleFav" data-id="{{detail.id}}">
+        {{detail.fav ? '★ 取消收藏' : '☆ 加入收藏'}}
+      </view>
+      <view class="modal-btn-primary" catchtap="onPlayTip" data-id="{{detail.id}}">▶ 看影片</view>
+    </view>
+    <view class="modal-close" catchtap="onCloseDetail">关闭</view>
+  </view>
+</view>
+
+<!-- 讲讲我的故事弹层：本地演示，不调用 AI -->
+<view class="modal-mask" wx:if="{{storyModalOpen}}" bindtap="onStoryCancel">
+  <view class="modal-card" catchtap="noop">
+    <view class="modal-title">讲讲我的故事</view>
+    <view class="modal-subtitle">写下您想拍的事，我们先帮您记下来</view>
+    <textarea class="story-textarea"
+              value="{{storyDraft}}"
+              bindinput="onStoryInput"
+              placeholder="比如：我最想拍的是外婆包粽子的那个下午……"
+              placeholder-class="search-placeholder"
+              maxlength="300" />
+    <view class="story-counter">{{storyDraft.length}} / 300 字</view>
+    <view class="modal-actions">
+      <view class="modal-btn-secondary" catchtap="onStoryCancel">取消</view>
+      <view class="modal-btn-primary" catchtap="onStorySave">保存故事</view>
+    </view>
+  </view>
+</view>
+
+<!-- 大字提示条 -->
+<view class="toast" wx:if="{{toast}}">{{toast}}</view>
+
+<!-- ========== 影片卡片模板（列表 / 搜索 / 收藏共用） ========== -->
+<template name="movieCard">
+  <view class="movie-card" bindtap="onMovieTap" data-id="{{item.id}}">
+    <view class="movie-top">
+      <view class="movie-cover" style="background:{{item.cover}}">
+        <view class="movie-rank" wx:if="{{item.rank}}">{{item.rank}}</view>
+        <view class="movie-cover-title">{{item.title}}</view>
+      </view>
+      <view class="movie-info">
+        <view class="movie-title">{{item.title}}</view>
+        <view class="movie-tags">{{item.cat}} · {{item.duration}}</view>
+        <view class="movie-desc">{{item.desc}}</view>
+        <view class="movie-stats">{{item.viewsText}} · {{item.likes}}</view>
+      </view>
+    </view>
+    <view class="movie-actions">
+      <view class="act-secondary" catchtap="onToggleFav" data-id="{{item.id}}">
+        {{item.fav ? '★ 已收藏' : '☆ 收藏'}}
+      </view>
+      <view class="act-primary" catchtap="onPlayTip" data-id="{{item.id}}">▶ 看影片</view>
+    </view>
+  </view>
+</template>
