@@ -1,0 +1,8 @@
+{
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "银果剧场",
+  "backgroundColor": "#F5F2EC",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": false
+}
