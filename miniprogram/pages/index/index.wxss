@@ -752,3 +752,58 @@ button::after {
   font-size: 30rpx;
   text-align: center;
 }
+
+/* ============================================================
+   适老化增强（银果剧场 · 首页 / 全部影片 / 搜电影 + 4 个快捷入口）
+   在保留原有布局与交互的前提下，进一步放大字号与触摸区、提升
+   对比度与选中态辨识度，让长辈看得清、点得准。
+   依据：移动互联网应用（APP）适老化通用设计规范。
+   ============================================================ */
+
+/* 1) 首页主视觉：副标题与提示放大，主按钮加高 */
+.hero-title{font-size:56rpx}
+.hero-desc{font-size:34rpx;line-height:1.6}
+.hero-tip{font-size:28rpx}
+.hero-btn{height:104rpx;line-height:104rpx;font-size:38rpx}
+
+/* 2) 四个快捷入口：图标更大、触摸区更大、描边加重便于识别边界 */
+.quick-item{min-height:200rpx;padding:26rpx;border-width:3rpx;border-color:#D9CDBE}
+.quick-icon{width:72rpx;height:72rpx;line-height:72rpx;font-size:36rpx;border-radius:20rpx}
+.quick-label{font-size:38rpx;margin-top:16rpx}
+.quick-sub{font-size:28rpx}
+
+/* 3) 区块标题与「更多」入口 */
+.section-title{font-size:42rpx}
+.section-more{font-size:30rpx;padding:10rpx 0}
+
+/* 4) 全部影片 / 排行榜：二级切换与分类胶囊加大触摸区 */
+.seg-item{height:96rpx;line-height:96rpx;font-size:38rpx}
+.cat-scroll{padding:4rpx 0}
+.cat-chip{padding:20rpx 34rpx;font-size:34rpx;border-color:#D9CDBE}
+.cat-chip.active{box-shadow:0 6rpx 16rpx rgba(168,50,36,.25)}
+.list-tip{font-size:30rpx;color:#6B6158}
+
+/* 5) 影片卡片：片名、简介、统计放大且加深，操作按钮加大 */
+.movie-title{font-size:40rpx}
+.movie-tags{font-size:28rpx}
+.movie-desc{font-size:30rpx}
+.movie-stats{font-size:28rpx;color:#6B6158}
+.act-secondary,.act-primary{height:88rpx;line-height:88rpx;font-size:34rpx}
+
+/* 6) 搜电影：输入框、搜索按钮、热词放大 */
+.search-box{padding:16rpx 24rpx;border-color:#D9CDBE}
+.search-input{height:80rpx;font-size:36rpx}
+.search-placeholder{font-size:32rpx}
+.search-btn{height:104rpx;line-height:104rpx;font-size:40rpx}
+.hot-word{padding:22rpx 34rpx;font-size:34rpx}
+.result-tip{font-size:32rpx;color:#4A403A}
+.search-hint{font-size:30rpx}
+
+/* 7) 底部 4 个导航按钮：图标与文字放大，选中态更醒目；同步加深主体留白避免遮挡 */
+.bottom-nav{height:132rpx}
+.nav-item{padding-top:18rpx}
+.nav-icon{width:64rpx;height:64rpx;line-height:64rpx;font-size:34rpx}
+.nav-label{font-size:28rpx;margin-top:8rpx}
+.nav-item.active .nav-icon{box-shadow:0 6rpx 16rpx rgba(168,50,36,.3)}
+.page-body{padding-bottom:200rpx}
+.toast{bottom:212rpx}
